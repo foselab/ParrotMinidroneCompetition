@@ -1067,7 +1067,7 @@ Transform {
   }
 }
 DEF LandingSpot Transform {
-  translation 2.15738 -0.02 0.93956
+  translation 1.69598 -0.02 2.44835
   rotation 0 0 0 0
   children Shape {
     appearance Appearance {
@@ -1092,15 +1092,25 @@ DEF Lines Transform {
     geometry IndexedFaceSet {
       solid FALSE
       coordIndex [
-        0, 1, 2, 3, -1 
+        0, 1, 2, 3, -1, 
+        4, 5, 6, 7, -1, 
+        8, 9, 10, 11, -1 
       ]
       convex FALSE
       coord Coordinate {
         point [
-          0.88956 -0.02 -0.37633,
-          0.88956 -0.02 -1.90738,
-          0.98956 -0.02 -1.90738,
-          0.98956 -0.02 -0.37633 
+          0.95 -0.02 -0.45165,
+          0.95 -0.02 -1.1004,
+          1.05 -0.02 -1.1004,
+          1.05 -0.02 -0.45165,
+          0.9376323 -0.02 -1.017079,
+          1.162649 -0.02 -1.758348,
+          1.258338 -0.02 -1.729301,
+          1.033321 -0.02 -0.9880323,
+          1.14597 -0.02 -1.74598,
+          2.19835 -0.02 -1.74598,
+          2.19835 -0.02 -1.64598,
+          1.14597 -0.02 -1.64598 
         ]
       }
     }
@@ -1412,7 +1422,7 @@ DEF Static_Objects Transform {
   ]
 }
 DEF QuadBody Transform {
-  translation 0.42633 0.001765 0.93956
+  translation 0.50165 0.001765 1
   scaleOrientation 0 1 0 0
   children [
     DEF UAV_Collision Transform {
@@ -1480,12 +1490,12 @@ DEF QuadBody Transform {
 }
 DEF IsoNoRotation Viewpoint {
   description "Isometric - No Rotation"
-  position 1.32723 0.670765 1.92956
+  position 1.40255 0.670765 1.99
   orientation -0.46727 0.858698 0.210466 0.847752
 }
 DEF OnQuadNoRotation Viewpoint {
   description "Chase - No Rotation"
-  position -2.57367 1.001765 0.93956
+  position -2.49835 1.001765 1
   orientation 0 -1 -0 1.57
 }
 DEF BlueMarker Transform {
