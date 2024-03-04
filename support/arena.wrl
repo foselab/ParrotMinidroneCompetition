@@ -1067,7 +1067,7 @@ Transform {
   }
 }
 DEF LandingSpot Transform {
-  translation 1.69598 -0.02 2.44835
+  translation 2.671357 -0.02 1.832394
   rotation 0 0 0 0
   children Shape {
     appearance Appearance {
@@ -1094,23 +1094,28 @@ DEF Lines Transform {
       coordIndex [
         0, 1, 2, 3, -1, 
         4, 5, 6, 7, -1, 
-        8, 9, 10, 11, -1 
+        8, 9, 10, 11, -1, 
+        12, 13, 14, 15, -1 
       ]
       convex FALSE
       coord Coordinate {
         point [
-          0.95 -0.02 -0.45165,
-          0.95 -0.02 -1.1004,
-          1.05 -0.02 -1.1004,
-          1.05 -0.02 -0.45165,
-          0.9376323 -0.02 -1.017079,
-          1.162649 -0.02 -1.758348,
-          1.258338 -0.02 -1.729301,
-          1.033321 -0.02 -0.9880323,
-          1.14597 -0.02 -1.74598,
-          2.19835 -0.02 -1.74598,
-          2.19835 -0.02 -1.64598,
-          1.14597 -0.02 -1.64598 
+          1.37491 -0.02 -0.4946895,
+          1.3749 -0.02 -1.649099,
+          1.4749 -0.02 -1.6491,
+          1.47491 -0.02 -0.4946905,
+          1.374898 -0.02 -1.649098,
+          2.683698 -0.02 -1.649142,
+          2.683702 -0.02 -1.549142,
+          1.374902 -0.02 -1.549098,
+          2.576474 -0.02 -1.557604,
+          2.720364 -0.02 -2.463356,
+          2.819125 -0.02 -2.447666,
+          2.675236 -0.02 -1.541914,
+          2.796261 -0.02 -2.34433,
+          2.05908 -0.02 -2.554679,
+          2.086519 -0.02 -2.650841,
+          2.8237 -0.02 -2.440491 
         ]
       }
     }
@@ -1422,7 +1427,7 @@ DEF Static_Objects Transform {
   ]
 }
 DEF QuadBody Transform {
-  translation 0.50165 0.001765 1
+  translation 0.54469 0.001765 1.42491
   scaleOrientation 0 1 0 0
   children [
     DEF UAV_Collision Transform {
@@ -1490,12 +1495,12 @@ DEF QuadBody Transform {
 }
 DEF IsoNoRotation Viewpoint {
   description "Isometric - No Rotation"
-  position 1.40255 0.670765 1.99
+  position 1.44559 0.670765 2.41491
   orientation -0.46727 0.858698 0.210466 0.847752
 }
 DEF OnQuadNoRotation Viewpoint {
   description "Chase - No Rotation"
-  position -2.49835 1.001765 1
+  position -2.45531 1.001765 1.42491
   orientation 0 -1 -0 1.57
 }
 DEF BlueMarker Transform {
