@@ -76,6 +76,8 @@ takeOffDuration = 1;
 %% Custom Variables
 % Add your variables here:
 % myvariable = 0;
+controller_selector = 3;
+staliro_ready = 0;
 
 % Vision Ts
 VTs= 40*Ts;
