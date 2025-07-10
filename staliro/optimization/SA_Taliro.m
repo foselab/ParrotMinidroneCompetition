@@ -334,7 +334,13 @@ for i = 2:nSamples
             if opt.search_space_constrained.constrained
                 curSample1 = getNewSampleConstrained(curSample, sampleSpace, displace);
             else
-                curSample1 = getNewSample(curSample,inpRanges,displace);
+                % check for minimum angle after the first run
+                 while true
+                    curSample1 = getNewSample(curSample,inpRanges,displace);
+                    if check_angle(curSample1)==0
+                        break 
+                    end
+                 end
             end
             [curVal1, ~, tm_param, rob] = Compute_Robustness(curSample1);
 

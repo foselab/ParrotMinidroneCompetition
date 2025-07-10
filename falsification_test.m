@@ -50,7 +50,7 @@ phi = '([]r1 /\ <>r2 /\ []r3)'
 % or [-1 0] [x1; x2] <= -50
 ii = 1;
 preds(ii).str='r1';
-preds(ii).A = [1 0 0];
+preds(ii).A = [1 0 0 0];
 preds(ii).b = 15;
 
 %  (completed)
@@ -58,7 +58,7 @@ preds(ii).b = 15;
 % or [0 -1] [x1; x2] <= -25
 ii = ii+1;
 preds(ii).str='r2';
-preds(ii).A = [0 -1 0];
+preds(ii).A = [0 -1 0 0];
 preds(ii).b = -1;
 
 % x3 >= 10 (distance)
@@ -66,14 +66,14 @@ preds(ii).b = -1;
 % or [0 -1] [x1; x2] <= -25 Ax <= b Ax3 <= 10
 ii = ii+1;
 preds(ii).str='r3';
-preds(ii).A = [0 0 1];
+preds(ii).A = [0 0 1 0];
 preds(ii).b = 10;
 
 
 
 disp(' ')
 disp('Total Simulation time:')
-time = 500
+time = 10
 
 disp(' ')
 disp(' S-Taliro options: ')
@@ -90,7 +90,7 @@ startVars
 staliro_ready = 1;
 % select controller 1, 2 or 3
 controller_selector = 3; 
-
+angle_threshold = 15;
 opt.interpolationtype = {@generate_path};
 opt;
 
