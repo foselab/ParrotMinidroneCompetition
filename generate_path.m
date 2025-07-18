@@ -34,15 +34,18 @@ lines2wrl1(tiles,land,points(1,1:2));
      %       A(2,2)=yi2-yf2;
      %       b(1,1)=xi2-xi1;
      %       b(2,1)=yi2-yi1;
-     %       if det(A)==0
+     %       if det(A)~=0
      % 
-     %       else
      %            v=linsolve(A,b);
      %            u=v(1); 
      %            s=v(2); 
      % 
      %            if(u>=0 && u<=1 && s>=0 && s<=1 )
      %                intersect=true
+     %            end
+     %       end
+     %    end
+     %end
      %                if(inner+1==length(points(:,1)))
      %                points(inner+1,1)=xi2+(-0.7*s*A(1,2))+(0.2*A(1,2)/sqrt(pow2(A(1,2))+pow2(A(2,2))));
      %                points(inner+1,2)=yi2+(-0.7*s*A(2,2))+(0.2*A(2,2)/sqrt(pow2(A(1,2))+pow2(A(2,2))));

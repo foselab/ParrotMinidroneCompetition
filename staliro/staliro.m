@@ -807,38 +807,9 @@ RUNSTATS.resume_collecting();
 % In this case, if time statistics are collected, then we should create a
 % new object for each worker and find the current worker inside Compute_Robustness.
 
-%%%%%%%%%%%%%%%%%%%%%
-counterstaliro=0;
-%%%%%%%%%%%%%%%%%%%%%%%%%%%
-     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-     %cd('..');
-%points= importfile('test percorso 1.csv')
-
-%[tiles,land]=line_patches(points);
-%lines2wrl(tiles,land,points(1,1:2))
-%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 for ii = 1:staliro_opt.runs
-
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-    %if ii==1
-    %points= importfile(strcat('test percorso 1.csv'))
-    
-%[tiles,land]=line_patches(points);
-%lines2wrl(tiles,land,points(1,1:2))
-%   else
-%        points= importfile(strcat('test percorso 2.csv'))
-    
-%[tiles,land]=line_patches(points);
-%lines2wrl(tiles,land,points(1,1:2))
- %   end
-%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-    %%%%%%%%%%%%%%%%%%%%%%
-    counterstaliro
-    counterstaliro=counterstaliro+1;
-    %%%%%%%%%%%%%%%%%%%%%%%%%%%
     
     if opt.TimeStatsCollect
         staliro_timeStats.reset;

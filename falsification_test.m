@@ -35,45 +35,45 @@ range=0.2;
 %                input_mat(4,1)-range input_mat(4,1)+range; input_mat(4,2)-range input_mat(4,2)+range;
 %                input_mat(5,1)-range input_mat(5,1)+range; input_mat(5,2)-range input_mat(5,2)+range;]};
 %input_range
-input_range = {[0.4 3.75; 0.4 3.75; 0.4 3.75 ;0.4 3.75;0.4 3.75; 0.4 3.75; 0.4 3.75 ; 0.4 3.75; 0.4 3.75 ; 0.4 3.75]};
+input_range = {[0.4 3.75; 0.4 3.75; 0.4 3.75 ;0.4 3.75;0.4 3.75; 0.4 3.75; 0.4 3.75 ; 0.4 3.75; 0.4 3.6 ; 0.4 3.6]};
 disp(' ')   
 disp('The number of control points for the input signal:')
 cp_array = [];
 disp(' ')
 disp('The specification:')
-phi = '([]r1 /\ <>r2 /\ []r3)' 
+phi = '([]r1 /\ <>r2 /\ <>r3)' 
 %phi = '([]r3)' 
 % Define the predicates
-%x1: time outside the line x2: circle found x3: low angle detected
+%x1: time outside the line x2: circle found x3: distance from the line
 % x1 >= 50 (time)
 % which is represented as (-1) x1 + 0 x2 <= -50 
 % or [-1 0] [x1; x2] <= -50
 ii = 1;
 preds(ii).str='r1';
-preds(ii).A = [1 0 0 0];
-preds(ii).b = 15;
+preds(ii).A = [1 0 0];
+preds(ii).b = 50;
 
 %  (completed)
 % which is represented as 0 x1 + (-1) x2 <= -25
 % or [0 -1] [x1; x2] <= -25
 ii = ii+1;
 preds(ii).str='r2';
-preds(ii).A = [0 -1 0 0];
+preds(ii).A = [0 -1 0];
 preds(ii).b = -1;
 
-% x3 >= 10 (distance)
-% which is represented as 0 x1 + (-1) x2 <= -25
-% or [0 -1] [x1; x2] <= -25 Ax <= b Ax3 <= 10
+% x3 >= 20 (max distance)
+% which is represented as 0 x1 + (-1) x2 <= -20
+% or [0 -1] [x1; x2] <= -25 Ax <= b Ax3 <= 20
 ii = ii+1;
 preds(ii).str='r3';
-preds(ii).A = [0 0 1 0];
-preds(ii).b = 10;
+preds(ii).A = [0 0 1];
+preds(ii).b = 20;
 
 
-
+% tempo, n run, n run in cui fallisce
 disp(' ')
 disp('Total Simulation time:')
-time = 10
+time = 300
 
 disp(' ')
 disp(' S-Taliro options: ')
@@ -81,23 +81,35 @@ disp(' S-Taliro options: ')
 % Create an staliro_options object with the default options:
 opt = staliro_options();
 % Execute only one run (experiment)
-opt.runs = 1; 
+opt.runs = 1; %10
 % The number of tests (simulations) for the experiment
-n_tests = 20;
+n_tests = 5; %1500
 % Piecewise constant inputs
 %cd('..');
 startVars
 staliro_ready = 1;
+
 % select controller 1, 2 or 3
-controller_selector = 3; 
+controller_selector = 3;
+
+%set minimum allowed angle
 angle_threshold = 15;
+
+%set minimum allowed distance between points in meters
+distance_threshold = 0.20;
+
+%set if intersections are allowed
+allow_interstions=0;
+
+
+
 opt.interpolationtype = {@generate_path};
 opt;
 
 
 disp (' Simulated Annealing Method. ')
 opt.optimization_solver = 'SA_Taliro';
-opt.falsification=0;
+opt.falsification=1;
 opt.optim_params.n_tests = n_tests;
 
 disp(' ')

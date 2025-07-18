@@ -168,10 +168,10 @@ end
 if opt.search_space_constrained.constrained
     curSample = getNewSampleConstrained(sampleSpace);
 else
-    % generate the sample checking if the angle is greater than a threshold
+    % generate the sample checking if the path is valid
     while true
     curSample = getNewSample(inpRanges);
-    if check_angle(curSample)==0
+    if check_path(curSample)==0
        break 
     end
     end
@@ -334,10 +334,10 @@ for i = 2:nSamples
             if opt.search_space_constrained.constrained
                 curSample1 = getNewSampleConstrained(curSample, sampleSpace, displace);
             else
-                % check for minimum angle after the first run
+                % check for valid path after the first run
                  while true
                     curSample1 = getNewSample(curSample,inpRanges,displace);
-                    if check_angle(curSample1)==0
+                    if check_path(curSample1)==0
                         break 
                     end
                  end

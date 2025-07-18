@@ -79,6 +79,8 @@ takeOffDuration = 1;
 controller_selector = 3;
 staliro_ready = 0;
 angle_threshold = 15;
+distance_threshold = 0.20;
+allow_interstions=0;
 
 % Vision Ts
 VTs= 40*Ts;
