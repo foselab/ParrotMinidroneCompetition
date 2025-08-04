@@ -70,6 +70,10 @@ function intersect = check_intersections(points)
             A(2,2) = yi2-yf2;
             b(1,1) = xi2-xi1;
             b(2,1) = yi2-yi1;
+            if inner == length(points(:,1))-1
+                A(1,2)= A(1,2)*1.2;
+                A(2,2)= A(2,2)*1.2;
+            end
             if det(A) ~= 0
       
                  v = linsolve(A,b);

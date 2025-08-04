@@ -4,7 +4,8 @@ if staliro_ready == 0
     setup_staliro
     cd('..')
 end
-
+clc
+warning('off','all');
 
 clear
 %input_mat=importfile("C:\Users\youse\MATLAB\Projects\examples\parrotMinidroneCompetition\waypointspresentazione1.csv", [2, 2]);
@@ -35,13 +36,13 @@ range=0.2;
 %                input_mat(4,1)-range input_mat(4,1)+range; input_mat(4,2)-range input_mat(4,2)+range;
 %                input_mat(5,1)-range input_mat(5,1)+range; input_mat(5,2)-range input_mat(5,2)+range;]};
 %input_range
-input_range = {[0.4 3.75; 0.4 3.75; 0.4 3.75 ;0.4 3.75;0.4 3.75; 0.4 3.75; 0.4 3.75 ; 0.4 3.75; 0.4 3.6 ; 0.4 3.6]};
+input_range = {[0.4 3.75; 0.4 3.75; 0.4 3.75 ;0.4 3.75;0.4 3.75; 0.4 3.75; 0.4 3.75 ; 0.4 3.75; 0.4 3.6 ; 0.5 3.5]};
 disp(' ')   
 disp('The number of control points for the input signal:')
 cp_array = [];
 disp(' ')
 disp('The specification:')
-phi = '([]r1 /\ <>r2 /\ <>r3)' 
+phi = '([]r1 /\ <>r2 /\ []r3)' 
 %phi = '([]r3)' 
 % Define the predicates
 %x1: time outside the line x2: circle found x3: distance from the line
@@ -58,7 +59,7 @@ preds(ii).b = 50;
 % or [0 -1] [x1; x2] <= -25
 ii = ii+1;
 preds(ii).str='r2';
-preds(ii).A = [0 -1 0];
+preds(ii).A = [0 -10 0];
 preds(ii).b = -1;
 
 % x3 >= 20 (max distance)
@@ -105,7 +106,7 @@ allow_interstions=0;
 
 opt.interpolationtype = {@generate_path};
 opt;
-
+opt.save_intermediate_results = 1;
 
 disp (' Simulated Annealing Method. ')
 opt.optimization_solver = 'SA_Taliro';
@@ -120,7 +121,7 @@ tic
 runtime=toc;
 
 runtime;
-save('testhistory.mat', '-struct', 'history');
+%save('testhistory.mat', '-struct', 'history');
 disp('Displaying the results of the falsification process ...')
 results.run(results.optRobIndex).bestRob
 
@@ -138,7 +139,7 @@ title('completed')
 subplot(3,1,3)
 plot(T1,YT1(:,1),'g')
 hold on 
-plot([0 time],[10 10],'r');
+plot([0 time],[50 50],'r');
 title('time outside line')
 
 %cd('..')

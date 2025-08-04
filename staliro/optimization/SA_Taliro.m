@@ -276,6 +276,7 @@ displace = params.dispStart;
 orig_max_nbse = params.ld_params.max_nbse;
 RUNSTATS.resume_collecting();
 for i = 2:nSamples
+    i %current sample
     if toc(tmc)<opt.optim_params.max_time
         % cur_max_nbse keeps track of how much nbse we still have to spend in
         % this run. RUNSTATS.nb_function_evals_this_run is cumulative.
