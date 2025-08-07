@@ -81,7 +81,7 @@ function intersect = check_intersections(points)
                  s = v(2); 
       
                  if(u >= 0 && u <= 1 && s >= 0 && s <= 1 )
-                     intersect = 1
+                     intersect = 1;
                      return
                  end
             end
@@ -89,7 +89,8 @@ function intersect = check_intersections(points)
      end
 end
 
-function short_distance = check_distance(points)
+
+function short_distance = check_distance2(points)
     MINIMUM_Distance = evalin('base','distance_threshold');
     short_distance = 0;
     for outer = 1:(length(points(:,1)))
@@ -107,4 +108,67 @@ function short_distance = check_distance(points)
          end
          
     end
+end
+
+function short_distance = check_distance(points)
+    MINIMUM_Distance = evalin('base','distance_threshold');
+    short_distance = 0;
+    x_circle = points((length(points(:,1))),1);
+    y_circle = points((length(points(:,1))),2);
+    x_prev = points((length(points(:,1)))-1,1);
+    y_prev = points((length(points(:,1)))-1,2);
+    [theta,rho] = cart2pol(x_circle-x_prev,y_circle-y_prev);
+    [x_circle, y_circle] = pol2cart (theta, (rho+0.35));
+    x_circle = x_circle + x_prev;
+    y_circle = y_circle + y_prev;
+    for outer = 1:(length(points(:,1)))-1
+         xi = points(outer,1);
+         yi = points(outer,2);
+         xf = points(outer+1,1);
+         yf = points(outer+1,2);
+         v= [xf-xi,yf-yi];
+         if norm (v) < MINIMUM_Distance
+             short_distance = 1;
+             return
+         end
+
+         segmentStart = [xi,yi];
+         segmentEnd = [xf,yf];
+        
+         for inner = 1:(length(points(:,1)))
+             if inner ~= outer && inner ~= outer+1
+             
+             if inner == (length(points(:,1)))
+                 xp = x_circle;
+                 yp = y_circle;
+             else
+                 xp = points(inner,1);
+                 yp = points(inner,2);
+             end
+             point = [xp,yp];
+             dist = distancePointSegment(point, segmentStart, segmentEnd);
+             if dist < MINIMUM_Distance
+                 short_distance = 1;
+                 return
+             end
+            end
+         end
+    end
+end
+
+function dist = distancePointSegment(point, segmentStart, segmentEnd)
+
+v = point - segmentStart;
+w = segmentEnd - segmentStart;
+c1 = dot(v, w);
+c2 = dot(w, w);
+if c1 <= 0
+    dist = norm(v); 
+elseif c1 >= c2
+    dist = norm(point - segmentEnd); 
+else
+    pb = segmentStart + c1/c2 * w; 
+    dist = norm(point - pb); 
+end
+
 end

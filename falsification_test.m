@@ -52,7 +52,7 @@ phi = '([]r1 /\ <>r2 /\ []r3)'
 ii = 1;
 preds(ii).str='r1';
 preds(ii).A = [1 0 0];
-preds(ii).b = 50;
+preds(ii).b = 100;
 
 %  (completed)
 % which is represented as 0 x1 + (-1) x2 <= -25
@@ -68,7 +68,7 @@ preds(ii).b = -1;
 ii = ii+1;
 preds(ii).str='r3';
 preds(ii).A = [0 0 1];
-preds(ii).b = 20;
+preds(ii).b = 30;
 
 
 % tempo, n run, n run in cui fallisce
@@ -84,7 +84,7 @@ opt = staliro_options();
 % Execute only one run (experiment)
 opt.runs = 1; %10
 % The number of tests (simulations) for the experiment
-n_tests = 5; %1500
+n_tests = 300; %1500
 % Piecewise constant inputs
 %cd('..');
 startVars
