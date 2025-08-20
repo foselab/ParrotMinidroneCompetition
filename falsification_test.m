@@ -51,7 +51,7 @@ phi = '([]r1 /\ <>r2 /\ []r3)'
 % or [-1 0] [x1; x2] <= -50
 ii = 1;
 preds(ii).str='r1';
-preds(ii).A = [1 0 0];
+preds(ii).A = [0.1 0 0];
 preds(ii).b = 100;
 
 %  (completed)
@@ -84,17 +84,17 @@ opt = staliro_options();
 % Execute only one run (experiment)
 opt.runs = 1; %10
 % The number of tests (simulations) for the experiment
-n_tests = 300; %1500
+n_tests = 1; %1500
 % Piecewise constant inputs
 %cd('..');
 startVars
 staliro_ready = 1;
 
 % select controller 1, 2 or 3
-controller_selector = 3;
+controller_selector = 2;
 
 %set minimum allowed angle
-angle_threshold = 15;
+angle_threshold = 60;
 
 %set minimum allowed distance between points in meters
 distance_threshold = 0.20;
@@ -106,7 +106,7 @@ allow_interstions=0;
 
 opt.interpolationtype = {@generate_path};
 opt;
-opt.save_intermediate_results = 1;
+opt.save_intermediate_results = 0;
 
 disp (' Simulated Annealing Method. ')
 opt.optimization_solver = 'SA_Taliro';
