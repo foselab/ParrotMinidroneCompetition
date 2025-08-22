@@ -51,8 +51,8 @@ phi = '([]r1 /\ <>r2 /\ []r3)'
 % or [-1 0] [x1; x2] <= -50
 ii = 1;
 preds(ii).str='r1';
-preds(ii).A = [0.1 0 0];
-preds(ii).b = 100;
+preds(ii).A = [1 0 0];
+preds(ii).b = 250;
 
 %  (completed)
 % which is represented as 0 x1 + (-1) x2 <= -25
@@ -68,7 +68,7 @@ preds(ii).b = -1;
 ii = ii+1;
 preds(ii).str='r3';
 preds(ii).A = [0 0 1];
-preds(ii).b = 30;
+preds(ii).b = 25;
 
 
 % tempo, n run, n run in cui fallisce
@@ -106,7 +106,7 @@ allow_interstions=0;
 
 opt.interpolationtype = {@generate_path};
 opt;
-opt.save_intermediate_results = 0;
+opt.save_intermediate_results = 1;
 
 disp (' Simulated Annealing Method. ')
 opt.optimization_solver = 'SA_Taliro';
@@ -132,10 +132,10 @@ subplot(3,1,1)
 plot(IT1(:,1),IT1(:,2))
 title('points')
 subplot(3,1,2)
-plot(T1,YT1(:,2))
+plot(T1,YT1(:,3))
 hold on 
-plot([0 time],[1 1],'r');
-title('completed')
+plot([0 time],[30 30],'r');
+title('distance')
 subplot(3,1,3)
 plot(T1,YT1(:,1),'g')
 hold on 
