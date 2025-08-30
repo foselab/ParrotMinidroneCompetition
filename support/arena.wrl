@@ -1067,7 +1067,7 @@ Transform {
   }
 }
 DEF LandingSpot Transform {
-  translation 2.241537 -0.02 3.116475
+  translation 1.952989 -0.02 0.328397
   rotation 0 0 0 0
   children Shape {
     appearance Appearance {
@@ -1100,22 +1100,22 @@ DEF Lines Transform {
       convex FALSE
       coord Coordinate {
         point [
-          3.495562 -0.02 -2.807649,
-          1.003566 -0.02 -3.620072,
-          1.034561 -0.02 -3.715147,
-          3.526557 -0.02 -2.902724,
-          1.124759 -0.02 -3.692332,
-          0.6785586 -0.02 -1.245234,
-          0.5801806 -0.02 -1.263172,
-          1.026381 -0.02 -3.71027,
-          0.5747706 -0.02 -1.334361,
-          2.14413 -0.02 -1.875509,
-          2.176728 -0.02 -1.780972,
-          0.6073691 -0.02 -1.239824,
-          2.047515 -0.02 -1.838224,
-          2.866976 -0.02 -2.189098,
-          2.906337 -0.02 -2.09717,
-          2.086877 -0.02 -1.746297 
+          3.203524 -0.02 -2.095436,
+          2.028782 -0.02 -0.3498885,
+          1.94582 -0.02 -0.4057213,
+          3.120562 -0.02 -2.151269,
+          2.060293 -0.02 -0.3648047,
+          0.8317657 -0.02 -0.4808713,
+          0.8411714 -0.02 -0.580428,
+          2.069698 -0.02 -0.4643614,
+          0.8235422 -0.02 -0.4932645,
+          1.442865 -0.02 -2.460975,
+          1.538252 -0.02 -2.430953,
+          0.9189291 -0.02 -0.4632422,
+          1.540252 -0.02 -2.369752,
+          0.5795482 -0.02 -1.996842,
+          0.5433623 -0.02 -2.090065,
+          1.504066 -0.02 -2.462975 
         ]
       }
     }
@@ -1330,26 +1330,6 @@ DEF Cage Transform {
         }
       }
     }
-    DEF Pole1_pillar Gantry_pillar {
-      scale_GP 1 1 0.925
-      rot_GP 1 0 0 1.5708
-      trans_GP 0 1.85 -0.3
-    }
-    DEF Pole2_pillar Gantry_pillar {
-      scale_GP 1 1 0.925
-      rot_GP 1 0 0 1.5708
-      trans_GP 0 1.85 -4
-    }
-    DEF Pole3_pillar Gantry_pillar {
-      scale_GP 1 1 0.925
-      rot_GP 1 0 0 1.5708
-      trans_GP 3.7 1.85 -4
-    }
-    DEF Pole4_pillar Gantry_pillar {
-      scale_GP 1 1 0.925
-      rot_GP 1 0 0 1.5708
-      trans_GP 3.7 1.85 -0.3
-    }
     DEF Pole5_pillar Gantry_pillar {
       rot_GP 0 1 0 1.5708
       trans_GP 2 3.7 0
@@ -1427,7 +1407,7 @@ DEF Static_Objects Transform {
   ]
 }
 DEF QuadBody Transform {
-  translation 2.870685 0.001765 3.463522
+  translation 2.081872 0.001765 3.134126
   scaleOrientation 0 1 0 0
   children [
     DEF UAV_Collision Transform {
@@ -1495,26 +1475,11 @@ DEF QuadBody Transform {
 }
 DEF IsoNoRotation Viewpoint {
   description "Isometric - No Rotation"
-  position 3.771585 0.670765 4.453522
+  position 2.982771 0.670765 4.124126
   orientation -0.46727 0.858698 0.210466 0.847752
 }
 DEF OnQuadNoRotation Viewpoint {
   description "Chase - No Rotation"
-  position -0.1293155 1.001765 3.463522
+  position -0.9181286 1.001765 3.134126
   orientation 0 -1 -0 1.57
-}
-DEF BlueMarker Transform {
-  translation 0.5 -0.02 2
-  rotation 0 0 0 0
-  children Shape {
-    appearance Appearance {
-      material DEF LS_Mat_0001 Material {
-        emissiveColor 0 0 1
-        diffuseColor 0 0 1
-      }
-    }
-    geometry Box {
-      size 0.2 0.01 0.2
-    }
-  }
 }

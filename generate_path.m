@@ -15,61 +15,6 @@ end
 [tiles,land]=line_patches1(points);
 lines2wrl1(tiles,land,points(1,1:2));
 
-     % for outer=1:(length(points(:,1))-3)
-     %    xi1=points(outer,1);
-     %    yi1=points(outer,2);
-     %    xf1=points(outer+1,1);
-     %    yf1=points(outer+1,2);
-     %    A=zeros(2,2);
-     %    b=zeros(2,1);
-     %    A(1,1)=xf1-xi1;
-     %    A(2,1)=yf1-yi1;
-     %    for inner=(outer+2):(length(points(:,1))-1)
-     %       intersect= false
-     %       xi2=points(inner,1);
-     %       yi2=points(inner,2);
-     %       xf2=points(inner+1,1);
-     %       yf2=points(inner+1,2);
-     %       A(1,2)=xi2-xf2;
-     %       A(2,2)=yi2-yf2;
-     %       b(1,1)=xi2-xi1;
-     %       b(2,1)=yi2-yi1;
-     %       if det(A)~=0
-     % 
-     %            v=linsolve(A,b);
-     %            u=v(1); 
-     %            s=v(2); 
-     % 
-     %            if(u>=0 && u<=1 && s>=0 && s<=1 )
-     %                intersect=true
-     %            end
-     %       end
-     %    end
-     %end
-     %                if(inner+1==length(points(:,1)))
-     %                points(inner+1,1)=xi2+(-0.7*s*A(1,2))+(0.2*A(1,2)/sqrt(pow2(A(1,2))+pow2(A(2,2))));
-     %                points(inner+1,2)=yi2+(-0.7*s*A(2,2))+(0.2*A(2,2)/sqrt(pow2(A(1,2))+pow2(A(2,2))));
-     %                else
-     %                points(inner+1,1)=xi2+(-0.7*s*A(1,2));
-     %                points(inner+1,2)=yi2+(-0.7*s*A(2,2));
-     %                end
-     %                assignin('base','points',x);%non sta aggiornando x ma assegnando x a points come sopra quindi da sistemare
-     %            end
-     %            %if(x > max(min(xi1, xf1), min(xi2, xf2)) ...
-     %            %        && x < min(max(xi1, xf1), max(xi2, xf2)) ...
-     %            %        && y > max(min(yi1, yf1), min(yi2, yf2)) ...
-     %            %        && y < min(max(yi1, yf1), max(yi2, yf2)))
-     %            %    intersect=true
-     %            %end
-     % 
-     %       end
-     % 
-     %    end
-     % 
-     % end
-    
-
-
 points;
 "=============================================="
 %points=path_points;

@@ -1064,7 +1064,6 @@ Transform {
     description "View from the Top"
     position 2 7 -2
     orientation 1 0 0 -1.5708
-    fieldOfView 0.7854
   }
 }
 DEF LandingSpot Transform {
@@ -1321,26 +1320,6 @@ DEF Cage Transform {
         }
       }
     }
-    DEF Pole1_pillar Gantry_pillar {
-      trans_GP 0 1.85 -0.3
-      rot_GP 1 0 0 1.5708
-      scale_GP 1 1 0.925
-    }
-    DEF Pole2_pillar Gantry_pillar {
-      trans_GP 0 1.85 -4
-      rot_GP 1 0 0 1.5708
-      scale_GP 1 1 0.925
-    }
-    DEF Pole3_pillar Gantry_pillar {
-      trans_GP 3.7 1.85 -4
-      rot_GP 1 0 0 1.5708
-      scale_GP 1 1 0.925
-    }
-    DEF Pole4_pillar Gantry_pillar {
-      trans_GP 3.7 1.85 -0.3
-      rot_GP 1 0 0 1.5708
-      scale_GP 1 1 0.925
-    }
     DEF Pole5_pillar Gantry_pillar {
       trans_GP 2 3.7 0
       rot_GP 0 1 0 1.5708
@@ -1493,19 +1472,4 @@ DEF OnQuadNoRotation Viewpoint {
   description "Chase - No Rotation"
   position -2.5 1.00177 1
   orientation 0 -1 -0 1.57
-}
-DEF BlueMarker Transform {
-  translation 0.5 -0.02 2
-  rotation 0 0 0 0
-  children Shape {
-    appearance Appearance {
-      material DEF LS_Mat_0001 Material {
-        emissiveColor 0 0 1
-        diffuseColor 0 0 1
-      }
-    }
-    geometry Box {
-      size 0.2 0.01 0.2
-    }
-  }
 }

@@ -82,9 +82,9 @@ disp(' S-Taliro options: ')
 % Create an staliro_options object with the default options:
 opt = staliro_options();
 % Execute only one run (experiment)
-opt.runs = 10; %10
+opt.runs = 3; %10
 % The number of tests (simulations) for the experiment
-n_tests = 1500; %1500
+n_tests = 1; %1500
 % Piecewise constant inputs
 %cd('..');
 startVars
@@ -107,6 +107,7 @@ allow_interstions=0;
 opt.interpolationtype = {@generate_path};
 opt;
 opt.save_intermediate_results = 1;
+opt.save_intermediate_results_varname = generate_name();
 
 disp (' Simulated Annealing Method. ')
 opt.optimization_solver = 'SA_Taliro';
