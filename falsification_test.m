@@ -82,16 +82,16 @@ disp(' S-Taliro options: ')
 % Create an staliro_options object with the default options:
 opt = staliro_options();
 % Execute only one run (experiment)
-opt.runs = 3; %10
+opt.runs = 10; %10
 % The number of tests (simulations) for the experiment
-n_tests = 1; %1500
+n_tests = 1500; %1500
 % Piecewise constant inputs
 %cd('..');
 startVars
 staliro_ready = 1;
 
 % select controller 1, 2 or 3
-controller_selector = 2;
+controller_selector = 3;
 
 %set minimum allowed angle
 angle_threshold = 15;
