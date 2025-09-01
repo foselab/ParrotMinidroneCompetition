@@ -170,10 +170,10 @@ if opt.search_space_constrained.constrained
 else
     % generate the sample checking if the path is valid
     while true
-    curSample = getNewSample(inpRanges);
-    if check_path(curSample)==0
-       break 
-    end
+        curSample = getNewSample(inpRanges);
+        if check_path(curSample)==0
+            break 
+        end
     end
 end
 if ~isempty(params.init_sample)

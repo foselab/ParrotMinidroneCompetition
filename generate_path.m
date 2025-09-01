@@ -16,7 +16,7 @@ end
 lines2wrl1(tiles,land,points(1,1:2));
 
 points;
-"=============================================="
+"==============================================";
 %points=path_points;
 [tiles,land]=line_patches1(points);
 lines2wrl1(tiles,land,points(1,1:2));

@@ -109,7 +109,12 @@ end
 
 %% Initialize optimization
 for jj = 1:opt.n_workers
-    curSample{jj} = (inpRanges(:,1)-inpRanges(:,2)).*rand(nInputs,1)+inpRanges(:,2);
+    while true
+        curSample{jj} = (inpRanges(:,1)-inpRanges(:,2)).*rand(nInputs,1)+inpRanges(:,2);
+        if check_path(curSample{jj})==0
+            break 
+        end
+    end    
 end
 
 curVal = Compute_Robustness(curSample);
@@ -168,7 +173,12 @@ for i = 2:nSamples/opt.n_workers
     run.nTests = run.nTests+opt.n_workers;
 
     for jj = 1:opt.n_workers
-        curSample{jj} = (inpRanges(:,1)-inpRanges(:,2)).*rand(nInputs,1)+inpRanges(:,2);
+        while true
+            curSample{jj} = (inpRanges(:,1)-inpRanges(:,2)).*rand(nInputs,1)+inpRanges(:,2);
+            if check_path(curSample{jj})==0
+                break 
+            end
+        end    
     end
     
     curVal = Compute_Robustness(curSample);
