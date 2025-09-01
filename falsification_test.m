@@ -73,9 +73,9 @@ disp(' S-Taliro options: ')
 % Create an staliro_options object with the default options:
 opt = staliro_options();
 % Execute only one run (experiment)
-opt.runs = 2; %10
+opt.runs = 10; %10
 % The number of tests (simulations) for the experiment
-n_tests = 2; %1500
+n_tests = 1500; %1500
 %cd('..');
 startVars
 staliro_ready = 1;
