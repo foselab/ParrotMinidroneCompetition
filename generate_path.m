@@ -1,37 +1,52 @@
+% function used as interpolation function to generate 
+% the path with the coordinates from Staliro using the following interface:
+%   y = FunctionName(x,timeStamps)
+%       where
+%           * x are the values of the search variables that parameterize the signal
+%                   (these are the values determined by S-Taliro)
+%           * timeStamps is a vector containing the times at which we need to know
+%                   the value of the signal y.
 function y= generate_path(x,timeStamps)
-x;
-assignin('base','points',x);
-row=1;
-points=zeros(4,2);
-for input_idx=1:length(x)
-    if rem(input_idx,2)==0 
-        points(row,2)=x(input_idx);
-        row=row+1;
-    else
-        points(row,1)=x(input_idx);
+    % transform the 1 x 2n array of coordinates to n x 2 matrix where each row
+    % is a point
+    points = arr_to_points_matrix(x);
+    % generate the lines between the points of the path and the landing circle
+    [tiles,land]=line_patches(points);
+    % update the virtual world with the lines and landing site of the new path
+    lines2wrl(tiles,land,points(1,1:2));
+    % return an array with the values of the output at the desired time stamps
+    % for staliro
+    y=CustomInputSignal_FixedTime(x,timeStamps);
+end
+
+% helper funtion to transform the input array of coordinates x to a matrix
+% n x 2 with a point on each row
+function points=arr_to_points_matrix(x)
+    assignin('base','points',x); 
+    row=1;
+    len = length(x);
+    points=zeros(len/2,2);
+    % transform the 1 x 2n array of coordinates to n x 2 matrix where each row
+    % is a point
+    for input_idx=1:len
+        if rem(input_idx,2)==0
+            points(row,2)=x(input_idx);
+            row=row+1;
+        else
+            points(row,1)=x(input_idx);
+        end
     end
 end
-
-[tiles,land]=line_patches1(points);
-lines2wrl1(tiles,land,points(1,1:2));
-
-points;
-"==============================================";
-%points=path_points;
-[tiles,land]=line_patches1(points);
-lines2wrl1(tiles,land,points(1,1:2));
-%lines2wrl1(tiles,land,x(1:2))
-%number=length(timestamps)
-y=CustomInputSignal_FixedTime(x,timeStamps);
-%y(number/2:number)=x(2);
-
-end
-
-
-
-
-
-function [tiles,land] = line_patches1(points)%,w)
+% function to generate the lines and the landing site given a n x 2 matrix 
+% of n points
+% input: 
+%   points n x 2 matrix of x y coordinats
+% outputs: 
+%   tiles: a matrix with the coordinates of a 10 cm wide path going
+%           from one point to the next in the input points matrix
+%   land: position of the center of the landing circle (25 cm from the end
+%           of the last segment)
+function [tiles,land] = line_patches(points)
             % extend coordinates
             w=0.1;
             ext_points=[];
@@ -73,8 +88,13 @@ function [tiles,land] = line_patches1(points)%,w)
             
 end
 
-
-function lines2wrl1(Wtiles,land_coord,start_coord)
+% function to update the virtual world for the simulation using the
+% template 'arena_tmpl.wrl' and the coordinates given as inputs 
+% inputs: 
+%   Wtiles : coordinates of the points along the path
+%   land_coord: coordinates of the center of the landing circle
+%   start_coord: coordinates to use as starting position for the drone
+function lines2wrl(Wtiles,land_coord,start_coord)
             color = [1 0 0];
             w=vrworld('arena_tmpl.wrl');
             open(w);
@@ -124,7 +144,6 @@ function lines2wrl1(Wtiles,land_coord,start_coord)
             onquad.position = [start_coord(2) 0.001765 start_coord(1)] + [-3.0000 1.0000 0];
 
             initNew = evalin('base','init');
-            pos_iniziale_prima=initNew.posNED; % da togliere
             if size(points,1)>=2
                 %evalin('base','init.posNED=[points(1,2) points(1,1) -0.0460]')
                 initNew.posNED = [start_coord(1,2) start_coord(1,1) -0.0460];
@@ -135,12 +154,8 @@ function lines2wrl1(Wtiles,land_coord,start_coord)
                 evalin('caller','init.posNED=[2 2 -0.0460]')
                 initNew.posNED = [2 2 -0.0460];
             end
-            %evalin('base','init.posNED=initNew.posNED')
-            %assignin('base', 'init', initNew);
-
-            pos_iniziale=initNew.posNED; % da togliere
+            
             save(w,fullfile(fileparts(mfilename('fullpath')),'support','arena.wrl'));
-            %vrdrawnow;
             close(w);
             % to refresh world in viewers
             w = vrworld(fullfile(fileparts(mfilename('fullpath')),'support','arena.wrl'));
@@ -149,24 +164,15 @@ function lines2wrl1(Wtiles,land_coord,start_coord)
 
 end
 
+% distibute the 2n array of coordinates evenly (piecewise constant) along 
+% an array of output y of the same length of the timeStamps
 function y = CustomInputSignal_FixedTime(x,timeStamps)
-
-%nr of samples
-ns = length(timeStamps);
-y = zeros(ns,1);
-n_rows=length(x);
-%array_length=ns/n_rows;
-arr=linspace(1,ns,n_rows+1);
-for index=1:n_rows
-    y(round(arr(index),0):round(arr(index+1),0))=x(index);
-end
-%ym=reshape(y,n_rows);
-%for index=1:n_rows
-%    ym(index,:)=x(index);
-%end
-%y=reshape(ym,1);
-%for index=1:n_rows
-%    y(1+((index-1)*array_length):array_length+((index-1)*array_length))=x(index);
-%end
-
+    %number of samples
+    ns = length(timeStamps);
+    y = zeros(ns,1);
+    n_rows=length(x);
+    arr=linspace(1,ns,n_rows+1);
+    for index=1:n_rows
+        y(round(arr(index),0):round(arr(index+1),0))=x(index);
+    end
 end

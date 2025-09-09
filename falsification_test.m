@@ -73,9 +73,9 @@ disp(' S-Taliro options: ')
 % Create an staliro_options object with the default options:
 opt = staliro_options();
 % Execute only one run (experiment)
-opt.runs = 10; %10
+opt.runs = 2; %10
 % The number of tests (simulations) for the experiment
-n_tests = 1500; %1500
+n_tests = 1; %1500
 %cd('..');
 startVars
 staliro_ready = 1;
@@ -96,10 +96,10 @@ allow_interstions=0;
 
 opt.interpolationtype = {@generate_path};
 opt;
-opt.save_intermediate_results = 1;
-opt.save_intermediate_results_varname = generate_name('UR');
+opt.save_intermediate_results = 0;
+opt.save_intermediate_results_varname = generate_name('SA');
 
-opt.optimization_solver = 'UR_Taliro';
+opt.optimization_solver = 'SA_Taliro';
 opt.falsification=1;
 opt.optim_params.n_tests = n_tests;
 
@@ -115,22 +115,22 @@ runtime;
 disp('Displaying the results of the falsification process ...')
 results.run(results.optRobIndex).bestRob
 
-% disp('Plotting the falsifying behavior ...')
-% figure
-% [T1,XT1,YT1,IT1] = SimSimulinkMdl(model1,init_cond,input_range,cp_array,results.run(results.optRobIndex).bestSample(:,1),time,opt);
-% subplot(3,1,1)
-% plot(IT1(:,1),IT1(:,2))
-% title('points')
-% subplot(3,1,2)
-% plot(T1,YT1(:,3))
-% hold on 
-% plot([0 time],[30 30],'r');
-% title('distance')
-% subplot(3,1,3)
-% plot(T1,YT1(:,1),'g')
-% hold on 
-% plot([0 time],[50 50],'r');
-% title('time outside line')
+disp('Plotting the falsifying behavior ...')
+figure
+[T1,XT1,YT1,IT1] = SimSimulinkMdl(model1,init_cond,input_range,cp_array,results.run(results.optRobIndex).bestSample(:,1),time,opt);
+subplot(3,1,1)
+plot(IT1(:,1),IT1(:,2))
+title('points')
+subplot(3,1,2)
+plot(T1,YT1(:,3))
+hold on 
+plot([0 time],[30 30],'r');
+title('distance')
+subplot(3,1,3)
+plot(T1,YT1(:,1),'g')
+hold on 
+plot([0 time],[50 50],'r');
+title('time outside line')
 
 %cd('..')
 
