@@ -7,19 +7,21 @@ This repository contains the necessary files to replicate a series of tests desc
 To run the simulation and be able to open the Simulink model, ensure the following software is installed:
 
 - [MATLAB](https://it.mathworks.com/products/matlab.html?requestedDomain) version R2024a or newer and the following Add-Ons:
-  - Simulink
-  - Simulink Test
+  - Simulink  
   - Stateflow
-  - Aerospace Blockset
-  - Aerospace Toolbox
-  - Computer Vision Toolbox
+  - Aerospace Blockset 
+  - Aerospace Toolbox 
+  - Computer Vision Toolbox 
+  - Control System Toolbox
   - Global Optimization Toolbox
   - Image Processing Toolbox
+  - MATLAB Coder
+  - MATLAB Support for MinGW-w64 C/C++/Fortran Compiler
   - Optimization Toolbox
   - Parallel Computing Toolbox
+  - Signal Processing Toolbox
   - Simulink 3D Animation
-  - Simulink Control Design
-  - Simscape Electrical (Simscape)
+  - Simulink Support Package for Parrot Minidrones
 
 ## How to Install
 
